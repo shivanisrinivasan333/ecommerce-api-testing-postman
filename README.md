@@ -55,7 +55,8 @@ ecommerce-api-testing-postman/
 ```
 
 ## Project Status
-In Progress — API test scenarios, Postman requests, validation scripts, and documentation will be added as the project develops.
+
+**Completed** — Functional API testing performed for Products and Shopping Cart modules using Postman. Test cases, validation scripts, bug reports, screenshots, and execution documentation have been added to this repository.
 
 ## Author
 Shivani Srinivasan
