@@ -1,0 +1,474 @@
+{
+  "info": {
+    "_postman_id": "e91a765c-52ed-46d7-994a-e37c0bb5a88d",
+    "name": "Ecommerce API Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60838470",
+    "_collection_link": "https://go.postman.co/collection/60838470-e91a765c-52ed-46d7-994a-e37c0bb5a88d?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "products",
+      "item": [
+        {
+          "name": "TC_PROD_001 - Get All Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Products array exists\", function () {",
+                  "    pm.expect(response).to.have.property(\"products\");",
+                  "});",
+                  "",
+                  "pm.test(\"Products array is not empty\", function () {",
+                  "    pm.expect(response.products).to.be.an(\"array\").that.is.not.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"Product has required fields\", function () {",
+                  "    pm.expect(response.products[0]).to.have.property(\"id\");",
+                  "    pm.expect(response.products[0]).to.have.property(\"title\");",
+                  "    pm.expect(response.products[0]).to.have.property(\"price\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_PROD_002-Get product by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Product ID is correct\", function () {",
+                  "    pm.expect(response.id).to.eql(1);",
+                  "});",
+                  "",
+                  "pm.test(\"Product title is not empty\", function () {",
+                  "    pm.expect(response.title).to.not.be.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"Product price is greater than zero\", function () {",
+                  "    pm.expect(response.price).to.be.above(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/1",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_PROD_003 - Invalid Product ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test(\"Error message is returned\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response).to.have.property(\"message\");",
+                  "});",
+                  "",
+                  "pm.test(\"Error message is not empty\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.message).to.not.be.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/99999",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "99999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_PROD_004-Search Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Products array exists\", function () {",
+                  "    pm.expect(response).to.have.property(\"products\");",
+                  "});",
+                  "",
+                  "pm.test(\"Search results are not empty\", function () {",
+                  "    pm.expect(response.products).to.be.an(\"array\").that.is.not.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"Product title exists\", function () {",
+                  "    pm.expect(response.products[0].title).to.not.be.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/search?q=phone",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "phone"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Shopping Cart",
+      "item": [
+        {
+          "name": "TC_CART_001 - Add Product to Cart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Cart ID exists\", function () {",
+                  "    pm.expect(response).to.have.property(\"id\");",
+                  "});",
+                  "",
+                  "pm.test(\"User ID is correct\", function () {",
+                  "    pm.expect(response.userId).to.eql(1);",
+                  "});",
+                  "",
+                  "pm.test(\"Product quantity is correct\", function () {",
+                  "    pm.expect(response.products[0].quantity).to.eql(2);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": 1,\r\n  \"products\": [\r\n    {\r\n      \"id\": 1,\r\n      \"quantity\": 2\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://dummyjson.com/carts/add",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "carts",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_CART_002 – Add Product with Invalid Quantity",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Status code is checked\", () => {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 400]);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is valid JSON\", () => {",
+                  "    pm.expect(response).to.be.an(\"object\");",
+                  "});",
+                  "",
+                  "pm.test(\"Negative quantity is not accepted\", () => {",
+                  "    if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "        pm.expect(response.products[0].quantity).to.be.above(0);",
+                  "    } else {",
+                  "        pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": 1,\r\n  \"products\": [\r\n    {\r\n      \"id\": 1,\r\n      \"quantity\": -2\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://dummyjson.com/carts/add",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "carts",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_CART_003 – Add Product with Invalid Product ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Status code is checked\", () => {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 400, 404]);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is valid JSON\", () => {",
+                  "    pm.expect(response).to.be.an(\"object\");",
+                  "});",
+                  "",
+                  "pm.test(\"Invalid product is not accepted\", () => {",
+                  "    if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "        pm.expect(response.products[0].id).to.not.eql(99999);",
+                  "    } else {",
+                  "        pm.expect(pm.response.code).to.be.oneOf([400, 404, 422]);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": 1,\r\n  \"products\": [\r\n    {\r\n      \"id\": 99999,\r\n      \"quantity\": 1\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://dummyjson.com/carts/add",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "carts",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_CART_004 – Retrieve Cart Details",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Status code is 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Cart ID is correct\", () => {",
+                  "    pm.expect(response.id).to.eql(1);",
+                  "});",
+                  "",
+                  "pm.test(\"User ID exists\", () => {",
+                  "    pm.expect(response.userId).to.be.a(\"number\");",
+                  "});",
+                  "",
+                  "pm.test(\"Products is an array\", () => {",
+                  "    pm.expect(response.products).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"Cart total is a number\", () => {",
+                  "    pm.expect(response.total).to.be.a(\"number\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/carts/1",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "carts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_CART_005 – Retrieve Invalid Cart ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Status code is 404\", () => {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test(\"Error response is returned\", () => {",
+                  "    pm.expect(response).to.be.an(\"object\");",
+                  "});",
+                  "",
+                  "pm.test(\"Error message exists\", () => {",
+                  "    pm.expect(response.message).to.be.a(\"string\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/carts/99999",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "carts",
+                "99999"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
