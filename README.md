@@ -59,3 +59,34 @@ In Progress — API test scenarios, Postman requests, validation scripts, and do
 
 ## Author
 Shivani Srinivasan
+
+
+
+## Project Summary
+
+This project focuses on functional API testing of an E-commerce application using Postman and the DummyJSON API.
+
+### Modules Tested
+- **Products API:** Retrieve all products, retrieve products by ID, search products, and validate invalid product IDs.
+- **Shopping Cart API:** Add products to cart, validate negative quantities, handle invalid product IDs, retrieve existing carts, and check non-existing carts.
+
+### Testing Activities
+- Created and executed API test cases.
+- Validated HTTP status codes and JSON response data.
+- Performed positive and negative testing.
+- Used Postman JavaScript assertions for response validation.
+- Identified and documented potential API defects.
+- Captured screenshots as test execution evidence.
+
+### Tools & Technologies
+- Postman
+- JavaScript (Postman test scripts)
+- GitHub
+- DummyJSON API
+
+### Project Highlights
+- Executed 9 API test cases.
+- Identified and documented 2 potential API defects.
+- Maintained test cases, bug reports, screenshots, and execution results in GitHub.
+
+**Note:** This is a hands-on API testing practice project using the DummyJSON API.
